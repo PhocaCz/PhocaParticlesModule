@@ -17,6 +17,7 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Uri\Uri;
 use Joomla\CMS\Version;
 use Joomla\Module\PhocaParticles\Site\Helper\PhocaParticlesHelper;
+use Joomla\CMS\Router\Route;
 
 defined('_JEXEC') or die('Restricted access');// no direct access
 
@@ -147,7 +148,7 @@ if ((int)$p['phocacart_product_id'] > 0) {
         }
 
         if (isset($v->id) && isset($v->catid) && isset($v->alias) && isset($v->catalias)) {
-            $link = JRoute::_(PhocacartRoute::getItemRoute($v->id, $v->catid, $v->alias, $v->catalias));
+            $link = Route::_(PhocacartRoute::getItemRoute($v->id, $v->catid, $v->alias, $v->catalias));
             $p['main_button_link'] = $link;
         }
 
