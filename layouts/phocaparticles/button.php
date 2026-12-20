@@ -28,7 +28,18 @@ if ($p['main_button_title']  != '') {
 
     //echo '<div class="phModParticlesIconBox"></div>';
     //echo '<div class="phModParticlesDescBox">';
-    echo '<div class="phModParticlesButtonBox"><a class="'.$p['button_css'] .' phModParticlesButton" href="'.htmlspecialchars($buttonLink).'" '.$buttonAttr.'>'.$p['main_button_title'].'</a></div>';
+    echo '<div class="phModParticlesButtonBox">';
+    echo '<a class="'.$p['button_css'] .' phModParticlesButton" href="'.htmlspecialchars($buttonLink).'" '.$buttonAttr.'>'.$p['main_button_title'].'</a>';
+
+    if ($p['secondary_button_title']  != '') {
+        $buttonLinkSec = $p['secondary_button_link'] ?? '';
+        $buttonAttrSec = $p['secondary_button_attributes'] ?? '';
+        echo '<a class="'.$p['secondary_button_css'] .' phModParticlesButton" href="'.htmlspecialchars($buttonLinkSec).'" '.$buttonAttrSec.'>'.$p['secondary_button_title'].'</a>';
+
+    }
+
+
+    echo '</div>';
     //echo '</div>'; // end phModParticlesDescBox
 
 } else if (isset($d['alternative_items_button']) && $d['alternative_items_button'] == 1 &&  isset($d['items'][0]->button_title) && $d['items'][0]->button_title != '') {

@@ -4,7 +4,7 @@
 
 ## Phoca Particles Module — Community-Driven Extension for Joomla CMS
 
-Phoca Particles Module - a Joomla! CMS module which displays prepared HTML parts in module instances or articles.
+Phoca Particles Module - a Joomla! CMS module which displays ready-made HTML snippets in module instances or articles..
 
 ### Free and Open Source Software (FOSS) Declaration
 
@@ -69,7 +69,7 @@ If you need additional information beyond this GitHub repository, further docume
 ### Version (Joomla! 5.x - no longer supported)
 5.1.2
 ### Version (Joomla! 6.x)
-6.1.6
+6.1.7
 
 ### License
 

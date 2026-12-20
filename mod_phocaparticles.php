@@ -14,10 +14,10 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Helper\ModuleHelper;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
+use Joomla\CMS\Router\Route;
 use Joomla\CMS\Uri\Uri;
 use Joomla\CMS\Version;
 use Joomla\Module\PhocaParticles\Site\Helper\PhocaParticlesHelper;
-use Joomla\CMS\Router\Route;
 
 defined('_JEXEC') or die('Restricted access');// no direct access
 
@@ -58,6 +58,9 @@ $p['main_link_attributes'] 	= $params->get( 'main_link_attributes', '');
 $p['main_button_title'] 	= $params->get( 'main_button_title', '');
 $p['main_button_link'] 		= $params->get( 'main_button_link', '');
 $p['main_button_attributes'] = $params->get( 'main_button_attributes', '');
+$p['secondary_button_title'] 	= $params->get( 'secondary_button_title', '');
+$p['secondary_button_link'] 		= $params->get( 'secondary_button_link', '');
+$p['secondary_button_attributes'] = $params->get( 'secondary_button_attributes', '');
 $p['main_content'] 			= $params->get( 'main_content', '');
 $p['secondary_content'] 			= $params->get( 'secondary_content', '');
 $p['main_background_image'] = $params->get( 'main_background_image', '');
@@ -84,6 +87,9 @@ $p['grid_box_type']              = $params->get( 'grid_box_type', 'phGridBoxRow'
 
 $p['custom_css'] 			= $params->get( 'custom_css', '');
 $p['button_css'] 			= htmlspecialchars($params->get( 'button_css', 'btn btn-primary'));
+$p['secondary_button_css'] 			= htmlspecialchars($params->get( 'secondary_button_css', 'btn btn-secondary'));
+
+$p['title_prefix_suffix_outside'] = $params->get( 'title_prefix_suffix_outside', 0);
 
 $p['enable_animation']      = $params->get( 'enable_animation', 0);
 

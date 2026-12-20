@@ -42,6 +42,7 @@ if (!empty($items)) {
         $titlePrefix  = (($v->item_title_prefix ?? '') !== '') ? '<span class="pmpPriceListPrefix">' . htmlspecialchars($v->item_title_prefix) . '</span>' : '';
         $titleSuffix  = (($v->item_title_suffix ?? '') !== '') ? '<span class="pmpPriceListSuffix">' . htmlspecialchars($v->item_title_suffix) . '</span>' : '';
 
+
         echo '<div class="phModParticlesPriceListItem">';
 
         // Media (Icon, SVG, or Image)

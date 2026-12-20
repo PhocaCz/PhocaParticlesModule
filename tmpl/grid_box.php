@@ -41,7 +41,14 @@ if (!empty($items)) {
         $boxItemClass   = (($v->item_class ?? '') !== '') ? ' ' . htmlspecialchars($v->item_class) : '';
         $titlePrefix    = (($v->item_title_prefix ?? '') !== '') ? '<span class="phModParticlesTitlePrefix">' . htmlspecialchars($v->item_title_prefix) . '</span>' : '';
         $titleSuffix    = (($v->item_title_suffix ?? '') !== '') ? '<span class="phModParticlesTitleSuffix">' . htmlspecialchars($v->item_title_suffix) . '</span>' : '';
-
+        $titlePrefixOutside = '';
+        $titleSuffixOutside = '';
+        if ($p['title_prefix_suffix_outside'] == 1) {
+           $titlePrefixOutside = $titlePrefix;
+           $titleSuffixOutside = $titleSuffix;
+           $titlePrefix = '';
+           $titleSuffix = '';
+        }
 
         $itemO[$k][] =  '<div class="phModParticlesIconBox">';
 
@@ -59,7 +66,9 @@ if (!empty($items)) {
 
 
 		if ($titleObject['title'] != '') {
+            $itemO[$k][] = $titlePrefixOutside;
 			$itemO[$k][] = '<div class="phModParticlesTitle" '.$p['style_title'].'>'.$linkObject['starttitle'] .$titlePrefix.PhocaParticlesHelper::completeValueContent( $titleObject['title'], $p['item_title_animation']) .$titleSuffix. $linkObject['end'] . '</div>';
+            $itemO[$k][] = $titleSuffixOutside;
 		}
 		if (isset($v->item_description) && $v->item_description != '') {
 			$itemO[$k][] = '<div class="phModParticlesDesc">'.PhocaParticlesHelper::completeValueContent($v->item_description, $p['item_description_animation']) .'</div>';

@@ -19,11 +19,16 @@
     padding: 1em 5em;
 }
 
+@media only screen and (max-width: 768px) {
+    .phModParticlesComparisonTable {
+        display: block;
+    }
+}
+
 
 .phModParticlesComparisonTable .phModParticlesItem {
     position: relative;
     padding: 1em;
-    padding-bottom: 1em;
     margin: 1em;
     text-align: center;
     display: flex;

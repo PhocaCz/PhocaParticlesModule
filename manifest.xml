@@ -2,7 +2,7 @@
 <updates>
 	<update>
 		<name><![CDATA[ Phoca Particles Module ]]></name>
-		<description><![CDATA[ Phoca Particles Module - a Joomla! CMS module which displays prepared HTML parts in module instances or articles. ]]></description>
+		<description><![CDATA[ Phoca Particles Module - a Joomla! CMS module which displays ready-made HTML snippets in module instances or articles.. ]]></description>
 		<element>mod_phocaparticles</element>
 		<type>module</type>
 		<version>3.0.8</version>
@@ -13,15 +13,15 @@
 		<tags>
 			<tag>stable</tag>
 		</tags>
-		<maintainer><![CDATA[ Phoca.cz ]]></maintainer>
-		<maintainerurl>https://www.phoca.cz/</maintainerurl>
+		<maintainer><![CDATA[ Phoca FOSS & Open Source Community ]]></maintainer>
+		<maintainerurl>https://github.com/PhocaCz</maintainerurl>
 		<section>Updates</section>
 		<targetplatform name="joomla" version="3.([89]|10)"/>
 		<client>site</client>
 	</update>
 	<update>
 		<name><![CDATA[ Phoca Particles Module ]]></name>
-		<description><![CDATA[ Phoca Particles Module - a Joomla! CMS module which displays prepared HTML parts in module instances or articles. ]]></description>
+		<description><![CDATA[ Phoca Particles Module - a Joomla! CMS module which displays ready-made HTML snippets in module instances or articles.. ]]></description>
 		<element>mod_phocaparticles</element>
 		<type>module</type>
 		<version>4.1.1</version>
@@ -32,15 +32,15 @@
 		<tags>
 			<tag>stable</tag>
 		</tags>
-		<maintainer><![CDATA[ Phoca.cz ]]></maintainer>
-		<maintainerurl>https://www.phoca.cz/</maintainerurl>
+		<maintainer><![CDATA[ Phoca FOSS & Open Source Community ]]></maintainer>
+		<maintainerurl>https://github.com/PhocaCz</maintainerurl>
 		<section>Updates</section>
 		<targetplatform name="joomla" version="4\.*"/>
 		<client>site</client>
 	</update>
 	<update>
 		<name><![CDATA[ Phoca Particles Module ]]></name>
-		<description><![CDATA[ Phoca Particles Module - a Joomla! CMS module which displays prepared HTML parts in module instances or articles. ]]></description>
+		<description><![CDATA[ Phoca Particles Module - a Joomla! CMS module which displays ready-made HTML snippets in module instances or articles.. ]]></description>
 		<element>mod_phocaparticles</element>
 		<type>module</type>
 		<version>5.1.2</version>
@@ -51,28 +51,29 @@
 		<tags>
 			<tag>stable</tag>
 		</tags>
-		<maintainer><![CDATA[ Phoca.cz ]]></maintainer>
-		<maintainerurl>https://www.phoca.cz/</maintainerurl>
+		<maintainer><![CDATA[ Phoca FOSS & Open Source Community ]]></maintainer>
+		<maintainerurl>https://github.com/PhocaCz</maintainerurl>
 		<section>Updates</section>
 		<targetplatform name="joomla" version="5\.*"/>
 		<client>site</client>
 	</update>
 	<update>
 		<name><![CDATA[ Phoca Particles Module ]]></name>
-		<description><![CDATA[ Phoca Particles Module - a Joomla! CMS module which displays prepared HTML parts in module instances or articles. ]]></description>
+		<description><![CDATA[ Phoca Particles Module - a Joomla! CMS module which displays ready-made HTML snippets in module instances or articles.. ]]></description>
 		<element>mod_phocaparticles</element>
 		<type>module</type>
-		<version>6.1.6</version>
-		<infourl title="Phoca Particles Module 6.1.6">https://www.phoca.cz/</infourl>
+		<version>6.1.7</version>
+		<infourl title="Phoca Particles Module 6.1.7">https://www.phoca.cz/</infourl>
+		<changelogurl>https://raw.githubusercontent.com/PhocaCz/PhocaParticlesModule/main/changelog6.xml</changelogurl>
 		<downloads>
-			<downloadurl type="full" format="zip">https://github.com/PhocaCz/PhocaParticlesModule/releases/download/6.1.6/mod_phocaparticles_v6.1.6.zip</downloadurl>
+			<downloadurl type="full" format="zip">https://github.com/PhocaCz/PhocaParticlesModule/releases/download/6.1.7/mod_phocaparticles_v6.1.7.zip</downloadurl>
 		</downloads>
-		<sha512>53ff7a2c95704d9f6cd4d7f6bd0f467f6de07edfb554ba39c249fbd71cf2395452718aad1b3804ed913daa508401d009c5f82de6c2a0d7c1d15c854c0142a5dc</sha512>
+		<sha512>dcd66941b567801e3f359e8f7164931023a44a2d578185f0190f45d1ee08f31e0a2e22fb867bf878c7a1bbe35800c91f303e1bdcb70de773d31a69992ff460b4</sha512>
 		<tags>
 			<tag>stable</tag>
 		</tags>
-		<maintainer><![CDATA[ Phoca.cz ]]></maintainer>
-		<maintainerurl>https://www.phoca.cz/</maintainerurl>
+		<maintainer><![CDATA[ Phoca FOSS & Open Source Community ]]></maintainer>
+		<maintainerurl>https://github.com/PhocaCz</maintainerurl>
 		<section>Updates</section>
 		<targetplatform name="joomla" version="6\.*"/>
 		<client>site</client>

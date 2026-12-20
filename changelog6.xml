@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<changelogs>
+	<changelog>
+		<element>mod_phocaparticles</element>
+		<type>module</type>
+		<version>6.1.7</version>
+		<change>
+			<item><![CDATA[Added secondary button parameter]]></item>
+		</change>
+	</changelog>
+</changelogs>

@@ -6,8 +6,9 @@
 	"projectName": "PhocaParticlesModule",
 	"extensionName": "Phoca Particles Module",
 	"projectInitials" : "PS",				  
-	"description": "Phoca Particles Module - a Joomla! CMS module which displays prepared HTML parts in module instances or articles.",
+	"description": "Phoca Particles Module - a Joomla! CMS module which displays ready-made HTML snippets in module instances or articles..",
 	"projectUrl": "https://www.phoca.cz/phoca-particles-module",
+	"projectDownloadInformation": "https://www.phoca.cz/download/71-phoca-modules/125-phoca-particles-module",
 	"projectDocumentationUrl": "https://www.phoca.cz/documentation/",
 	"projectDemo" : {
 		"Demo (Phoca Cart)": "https://www.phoca.cz/phocacart/"

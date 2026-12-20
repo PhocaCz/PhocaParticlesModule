@@ -2,12 +2,12 @@
 <extension type="module" client="site" method="upgrade" version="6.0">
 	<name>mod_phocaparticles</name>
 	<author>Jan Pavelka (www.phoca.cz)</author>
-	<creationDate>17/08/2026</creationDate>
+	<creationDate>20/12/2026</creationDate>
 	<authorEmail></authorEmail>
 	<authorUrl>https://www.phoca.cz</authorUrl>
 	<copyright>Jan Pavelka</copyright>
 	<license>GNU/GPL</license>
-	<version>6.1.6</version>
+	<version>6.1.7</version>
 	<description>MOD_PHOCAPARTICLES_DESCRIPTION</description>
 	<namespace path="src">Joomla\Module\PhocaParticles</namespace>
 	<projectName>PhocaParticlesModule</projectName>
@@ -103,6 +103,12 @@
 
             <field name="custom_css" default="" type="textarea" filter="safehtml" label="MOD_PHOCAPARTICLES_FIELD_CUSTOM_CSS_LABEL" description="MOD_PHOCAPARTICLES_FIELD_CUSTOM_CSS_DESC"/>
 				<field name="button_css" default="btn btn-primary" type="text" filter="safehtml" label="MOD_PHOCAPARTICLES_FIELD_BUTTON_CSS_LABEL" description="MOD_PHOCAPARTICLES_FIELD_BUTTON_CSS_LABEL"/>
+				<field name="secondary_button_css" default="btn btn-secondary" type="text" filter="safehtml" label="MOD_PHOCAPARTICLES_FIELD_SECONDARY_BUTTON_CSS_LABEL" description="MOD_PHOCAPARTICLES_FIELD_SECONDARY_BUTTON_CSS_LABEL"/>
+
+				<field name="title_prefix_suffix_outside" type="list" default="0" label="MOD_PHOCAPARTICLES_FIELD_TITLE_PREFIX_SUFFIX_OUTSIDE_TITLE_LABEL" description="MOD_PHOCAPARTICLES_FIELD_TITLE_PREFIX_SUFFIX_OUTSIDE_TITLE_DESC">
+                <option value="0">MOD_PHOCAPARTICLES_NO</option>
+                <option value="1">MOD_PHOCAPARTICLES_YES</option>
+            </field>
 
 			<field name="phocahead2" type="phocahead" label="MOD_PHOCAPARTICLES_FIELD_IMAGE_BOX_HEADER_LABEL" default="MOD_PHOCAPARTICLES_FIELD_IMAGE_BOX_HEADER_LABEL"/>
 
@@ -219,6 +225,10 @@
             <field name="main_button_title" default="" type="text" filter="safehtml" label="MOD_PHOCAPARTICLES_FIELD_MAIN_BUTTON_TITLE_LABEL" description="MOD_PHOCAPARTICLES_FIELD_MAIN_BUTTON_TITLE_DESC"/>
             <field name="main_button_link" default="" type="text" filter="safehtml" label="MOD_PHOCAPARTICLES_FIELD_MAIN_BUTTON_LINK_LABEL" description="MOD_PHOCAPARTICLES_FIELD_MAIN_BUTTON_LINK_DESC"/>
             <field name="main_button_attributes" default="" type="text" filter="safehtml" label="MOD_PHOCAPARTICLES_FIELD_MAIN_BUTTON_ATTRIBUTES_LABEL" description="MOD_PHOCAPARTICLES_FIELD_MAIN_BUTTON_ATTRIBUTES_DESC"/>
+
+			<field name="secondary_button_title" default="" type="text" filter="safehtml" label="MOD_PHOCAPARTICLES_FIELD_SECONDARY_BUTTON_TITLE_LABEL" description="MOD_PHOCAPARTICLES_FIELD_SECONDARY_BUTTON_TITLE_DESC"/>
+			<field name="secondary_button_link" default="" type="text" filter="safehtml" label="MOD_PHOCAPARTICLES_FIELD_SECONDARY_BUTTON_LINK_LABEL" description="MOD_PHOCAPARTICLES_FIELD_SECONDARY_BUTTON_LINK_DESC"/>
+			<field name="button_secondaryattributes" default="" type="text" filter="safehtml" label="MOD_PHOCAPARTICLES_FIELD_SECONDARY_BUTTON_ATTRIBUTES_LABEL" description="MOD_PHOCAPARTICLES_FIELD_SECONDARY_BUTTON_ATTRIBUTES_DESC"/>
 
 
             <field name="main_content" type="editor" buttons="true" hide="pagebreak,readmore" class="inputbox" label="MOD_PHOCAPARTICLES_FIELD_MAIN_CONTENT_LABEL" filter="safehtml" description="MOD_PHOCAPARTICLES_FIELD_MAIN_CONTENT_DESC"/>
@@ -387,6 +397,7 @@
             </fieldset>
 		</fields>
 	</config>
+	<changelogurl>https://raw.githubusercontent.com/PhocaCz/PhocaParticlesModule/main/changelog6.xml</changelogurl>
 
 	<updateservers>
 		<server type="extension" name="MOD_PHOCAPARTICLES" priority="1"><![CDATA[https://raw.githubusercontent.com/PhocaCz/PhocaParticlesModule/main/manifest.xml]]></server>

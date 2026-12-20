@@ -41,8 +41,16 @@ if (!empty($items)) {
         $titleObject    = PhocaParticlesHelper::getTitleObject($v);
         $linkObject     = PhocaParticlesHelper::getLinkObject($v, $p, $titleObject);
         $boxItemClass   = (($v->item_class ?? '') !== '') ? ' ' . htmlspecialchars($v->item_class) : '';
-        $titlePrefix    = (($v->item_title_prefix ?? '') !== '') ? '<span class="phModParticlesTitlePrefix">' . htmlspecialchars($v->item_title_prefix) . '</span>' : '';
-        $titleSuffix    = (($v->item_title_suffix ?? '') !== '') ? '<span class="phModParticlesTitleSuffix">' . htmlspecialchars($v->item_title_suffix) . '</span>' : '';
+        $titlePrefix    = (($v->item_title_prefix ?? '') !== '') ? '<span class="phModParticlesTitlePrefix">' . strip_tags($v->item_title_prefix, ['b', 'strong', 'span']) . '</span>' : '';
+        $titleSuffix    = (($v->item_title_suffix ?? '') !== '') ? '<span class="phModParticlesTitleSuffix">' . strip_tags($v->item_title_suffix, ['b', 'strong', 'span']) . '</span>' : '';
+        $titlePrefixOutside = '';
+        $titleSuffixOutside = '';
+        if ($p['title_prefix_suffix_outside'] == 1) {
+           $titlePrefixOutside = $titlePrefix;
+           $titleSuffixOutside = $titleSuffix;
+           $titlePrefix = '';
+           $titleSuffix = '';
+        }
 
 
         echo '<div class="card phModParticlesItem'.$boxItemClass.'">';
@@ -56,27 +64,30 @@ if (!empty($items)) {
 			echo '<div class="phModParticlesImage" '.$p['style_icon'].'>'. $linkObject['starticon'] .'<img'.PhocaParticlesHelper::completeValueAttribute($p['item_image_animation'] ).' src="'.URI::base() . '/' . htmlspecialchars(strip_tags($v->item_image)).'" alt="'.$titleObject['alt'].'" />'. $linkObject['end'] .'</div>';
 		}
 		if ($titleObject['title'] != '') {
+            echo $titlePrefixOutside;
 			echo '<div class="phModParticlesTitle" '.$p['style_title'] .'>'.$linkObject['starttitle'] .$titlePrefix.PhocaParticlesHelper::completeValueContent( $titleObject['title'], $p['item_title_animation']) .$titleSuffix. $linkObject['end'] . '</div>';
+            echo $titleSuffixOutside;
 		}
 
 		if (isset($v->item_description) && $v->item_description != '') {
 			echo '<div class="phModParticlesDesc">'.PhocaParticlesHelper::completeValueContent($v->item_description, $p['item_description_animation']) .'</div>';
-		} else if (isset($v->item_content) && $v->item_content != '') {
+		}
+        if (isset($v->item_content) && $v->item_content != '') {
 			echo '<div class="phModParticlesContent">'. HTMLHelper::_('content.prepare', PhocaParticlesHelper::completeValueContent($v->item_content, $p['item_content_animation'])) . '</div>';
         }
 
-        if (isset($v->item_button_title) && $v->item_button_title != '') {
+        if (isset($v->button_title) && $v->button_title != '') {
 			$buttonLink = '';
-			if (isset($v->item_button_link) && $v->item_button_link != '') {
-				$buttonLink = $v->item_button_link;
+			if (isset($v->button_link) && $v->button_link != '') {
+				$buttonLink = $v->button_link;
 			}
 
 			$buttonAttr = '';
-			if (isset($v->item_button_attributes) && $v->item_button_attributes != '') {
-				$buttonAttr = $v->item_button_attributes;
+			if (isset($v->button_attributes) && $v->button_attributes != '') {
+				$buttonAttr = $v->button_attributes;
 			}
 
-			echo '<div class="phModParticlesButtonBox"><a class="'.$p['button_css'] .' phModParticlesButton" href="'.htmlspecialchars($buttonLink).'" '.$buttonAttr.'>'.$v->item_button_title.'</a></div>';
+			echo '<div class="phModParticlesButtonBox"><a class="'.$p['button_css'] .' phModParticlesButton" href="'.htmlspecialchars($buttonLink).'" '.$buttonAttr.'>'.$v->button_title.'</a></div>';
 		}
 
 
