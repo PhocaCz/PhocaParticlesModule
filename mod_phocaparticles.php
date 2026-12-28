@@ -18,6 +18,8 @@ use Joomla\CMS\Router\Route;
 use Joomla\CMS\Uri\Uri;
 use Joomla\CMS\Version;
 use Joomla\Module\PhocaParticles\Site\Helper\PhocaParticlesHelper;
+use Joomla\Module\PhocaParticles\Site\Helper\PhocaParticlesSecurity;
+use Joomla\Module\PhocaParticles\Site\Helper\PhocaParticlesTypesHelper;
 
 defined('_JEXEC') or die('Restricted access');// no direct access
 
@@ -31,13 +33,22 @@ $version 			= new Version();
 $p['is_j4'] 		= $version->isCompatible('4.0.0-alpha');
 
 
-$p['type'] 	    			= $params->get( 'type', 'feature_box');
+// Registry of types; an unknown value must never reach a file path
+$types                      = PhocaParticlesTypesHelper::getTypes();
+$p['type'] 	    			= (string)$params->get( 'type', 'feature_box');
+if (!isset($types[$p['type']])) {
+    $p['type'] = 'feature_box';
+}
+$type                       = $types[$p['type']];
+$allowJs                    = (int)$params->get('allow_js', 0) === 1;
 $p['title_color'] 	    	= $params->get( 'title_color', '');
 $p['icon_color'] 	    	= $params->get( 'icon_color', '');
 $p['display_view'] 			= $params->get( 'display_view', '');
 $p['display_option'] 		= $params->get( 'display_option', '');
 $p['display_id'] 			= $params->get( 'display_id', '');
+// Main Top Description
 $p['description_top'] 		= $params->get( 'description_top', '');
+// Main Bottom Description
 $p['description_bottom'] 	= $params->get( 'description_bottom', '');
 
 
@@ -51,6 +62,7 @@ $p['main_video_file']            = $params->get( 'main_video_file', '');
 $p['main_video_file_thumbnail']            = $params->get( 'main_video_file_thumbnail', '');
 $p['main_video_width']            = $params->get( 'main_video_width', '560');
 $p['main_video_height']            = $params->get( 'main_video_height', '315');
+// Main Image (Empty Space)
 $p['image_empty_space']     = $params->get( 'image_empty_space', 0);
 $p['main_description'] 		= $params->get( 'main_description', '');
 $p['main_link'] 			= $params->get( 'main_link', '');
@@ -58,9 +70,12 @@ $p['main_link_attributes'] 	= $params->get( 'main_link_attributes', '');
 $p['main_button_title'] 	= $params->get( 'main_button_title', '');
 $p['main_button_link'] 		= $params->get( 'main_button_link', '');
 $p['main_button_attributes'] = $params->get( 'main_button_attributes', '');
+// Main Secondary Button Title
 $p['secondary_button_title'] 	= $params->get( 'secondary_button_title', '');
+// Main Secondary Button Link
 $p['secondary_button_link'] 		= $params->get( 'secondary_button_link', '');
-$p['secondary_button_attributes'] = $params->get( 'secondary_button_attributes', '');
+// Main Secondary Button Attributes
+$p['secondary_button_attributes'] = $params->get( 'secondary_button_attributes', '') ?: $params->get( 'button_secondaryattributes', '');
 $p['main_content'] 			= $params->get( 'main_content', '');
 $p['secondary_content'] 			= $params->get( 'secondary_content', '');
 $p['main_background_image'] = $params->get( 'main_background_image', '');
@@ -72,6 +87,12 @@ $p['main_label']            = $params->get( 'main_label', '');
 $p['main_price'] 			= $params->get( 'main_price', '');
 $p['main_price_original']   = $params->get( 'main_price_original', '');
 $p['phocacart_product_id']   = $params->get( 'phocacart_product_id', 0);
+
+$p['main_eyebrow']       = $params->get( 'main_eyebrow', '');
+$p['main_title_accent']  = $params->get( 'main_title_accent', '');
+$p['main_list']          = (array)$params->get( 'main_list', []);
+$p['main_list_position'] = $params->get( 'main_list_position', 'below');
+$p['main_suffix']        = $params->get( 'main_suffix', '');
 
 $p['main_top_code'] 		= $params->get( 'main_top_code', '');
 $p['main_bottom_code'] 		= $params->get( 'main_bottom_code', '');
@@ -87,9 +108,13 @@ $p['grid_box_type']              = $params->get( 'grid_box_type', 'phGridBoxRow'
 
 $p['custom_css'] 			= $params->get( 'custom_css', '');
 $p['button_css'] 			= htmlspecialchars($params->get( 'button_css', 'btn btn-primary'));
+// Main Secondary Button CSS Class
 $p['secondary_button_css'] 			= htmlspecialchars($params->get( 'secondary_button_css', 'btn btn-secondary'));
 
 $p['title_prefix_suffix_outside'] = $params->get( 'title_prefix_suffix_outside', 0);
+
+$p['feature_row_layout']    = $params->get( 'feature_row_layout', 'side');
+$p['title_prefix_suffix_space'] = (int)$params->get( 'title_prefix_suffix_space', 0);
 
 $p['enable_animation']      = $params->get( 'enable_animation', 0);
 
@@ -181,6 +206,10 @@ if ((int)$p['phocacart_product_id'] > 0) {
 
 
 
+// Security: clean stored values once, before anything prints them
+$p = PhocaParticlesSecurity::cleanAll($p, $allowJs);
+// the description, image and button fields of a Phoca Cart product were filled above, so they are covered too
+
 // Random ID changes each reload, add something more constant, use the same way like Joomla core modules
 if (isset($module->id) && $module->id > 0) {
     $moduleId = $module->id;
@@ -207,6 +236,12 @@ $classA[] = 'phModParticles';
 $classA[] = 'phModParticles'. htmlspecialchars($styleTypeClass) . 'Container';
 $classA[] = $idClass;
 $classA[] = $moduleclass_sfx;
+if ($p['type'] == 'feature_row' && $p['feature_row_layout'] == 'stacked') {
+    $classA[] = 'phRowStacked';
+}
+if ($p['title_prefix_suffix_space'] == 1) {
+    $classA[] = 'phPrefixSpace';
+}
 
 // Background Image - if background image and brightness applied add the class to change font color
 $image = $p['main_background_image'];
@@ -295,7 +330,7 @@ $items = array();
 $itemsA = (array)$params->get('items');
 if (!empty($itemsA)) {
     foreach($itemsA as $k => $v) {
-        $items[$i] = $v;
+        $items[$i] = PhocaParticlesSecurity::clean('item', $v, $allowJs);
         $i++;
     }
 }
@@ -308,15 +343,10 @@ $wa->registerAndUseStyle('mod_phocaparticles.common', 'media/mod_phocaparticles/
 $wa->registerAndUseStyle('mod_phocaparticles.background', 'media/mod_phocaparticles/css/background.css', array('version' => 'auto'));
 
 // Type-specific CSS
-$typeCssMap = [
-    'image_feature_accordion' => 'accordion',
-    'content_feature_accordion' => 'accordion',
-];
-$typeCssName = $typeCssMap[$p['type']] ?? $p['type'];
+$typeCssName = $type['css'];
 $wa->registerAndUseStyle('mod_phocaparticles.type.' . $typeCssName, 'media/mod_phocaparticles/css/type_' . $typeCssName . '.css', array('version' => 'auto'));
 
-$jsTypes = ['content_feature_accordion', 'image_feature_accordion', 'image_rotate', 'slideshow', 'tab_content', 'image_gallery', 'card_stack'];
-if (in_array($p['type'], $jsTypes)) {
+if ($type['js']) {
     $wa->registerAndUseScript('mod_phocaparticles.particlesjs', 'media/mod_phocaparticles/js/particles.min.js', array('version' => 'auto'));
 }
 
@@ -337,18 +367,8 @@ $p['style_icon'] = $p['icon_color'] != '' ? ' style="color: '.strip_tags($p['ico
 $p['style_title'] = $p['title_color'] != '' ? ' style="color: '.strip_tags($p['title_color']).';"' : '';
 
 /* Sizde of boxes */
-$boxSizes = [];
-if ($p['type'] == 'image_feature_box') {
-    $boxSizes = $p['image_feature_box_size'];
-} else if ($p['type'] == 'content_feature_box') {
-    $boxSizes = $p['content_feature_box_size'];
-} else if ($p['type'] == 'image_content') {
-    $boxSizes = $p['image_content_size'];
-} else if ($p['type'] == 'image_feature_accordion') {
-    $boxSizes = $p['image_feature_accordion_size'];
-} else if  ($p['type'] == 'content_feature_accordion') {
-    $boxSizes = $p['content_feature_accordion_size'];
-}
+// Split layouts: the registry says which parameter holds the column sizes
+$boxSizes = !empty($type['layout']['split']) ? $p[$type['layout']['field']] : [];
 
 
 $p['box_width_class'] = '';

@@ -149,3 +149,19 @@
     flex-wrap: wrap;
     row-gap: 1em;
 }
+
+/* Unified text column (6.2) */
+.phModParticlesEyebrow { font-size: 0.85em; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.75; text-align: inherit; margin-bottom: 0.5em; }
+.phModParticlesTitleAccent { color: var(--pp-accent-color, #4a90d9); }
+.phModParticlesList { list-style: none; padding: 0; margin: 1em 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5em 1.5em; }
+.phModParticlesList li { display: flex; gap: 0.5em; align-items: baseline; text-align: left; }
+.phModParticlesListIcon { color: var(--pp-accent-color, #4a90d9); font-style: normal; }
+.phModParticlesListCheck::before { content: "\2713"; font-weight: 700; }
+.phModParticlesSuffix { margin-top: 1em; }
+.phModParticlesEyebrow { text-align: center; }
+.phModParticlesImageContent .phModParticlesEyebrow { text-align: left; }
+.phModParticlesImageContent .phModParticlesList { justify-content: flex-start; }
+.phModParticlesList.phModParticlesListColumn { flex-direction: column; align-items: flex-start; }
+.phModParticlesButtonBox + .phModParticlesList { margin-top: 1em; }
+.phPrefixSpace .phModParticlesTitlePrefix { margin-right: 0.25em; }
+.phPrefixSpace .phModParticlesTitleSuffix { margin-left: 0.25em; }

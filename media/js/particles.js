@@ -44,6 +44,21 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Keyboard support and aria state for accordion headers
+  const syncExpanded = () => document.querySelectorAll('.phModParticlesAccordionHeader[aria-expanded]').forEach(h => {
+    const item = h.closest('.phModParticlesAccordionItem');
+    h.setAttribute('aria-expanded', item && item.classList.contains('active') ? 'true' : 'false');
+  });
+  document.querySelectorAll('.phModParticlesAccordionHeader').forEach(header => {
+    header.addEventListener('click', syncExpanded);
+    header.addEventListener('keydown', e => {
+      if (e.target === header && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        header.click();
+      }
+    });
+  });
+
   // Optional: recalculate the height of open blocks on the whole page during resize
   window.addEventListener('resize', () => {
     document.querySelectorAll('.phModParticlesAccordionItem.active').forEach(open => {

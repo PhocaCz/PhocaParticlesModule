@@ -20,6 +20,12 @@ $d 					= $displayData;
 $p                  = $d['params'];
 $displayData 		= null;
 
+$extras = new \Joomla\CMS\Layout\FileLayout('phocaparticles.extras', JPATH_SITE . '/modules/mod_phocaparticles/layouts');
+
+if (($p['main_list_position'] ?? 'below') === 'above') {
+    echo $extras->render(['params' => $p, 'part' => 'list']);
+}
+
 // BUTTON Local (item) or GLOBAL (main)
 if ($p['main_button_title']  != '') {
 
@@ -53,3 +59,8 @@ if ($p['main_button_title']  != '') {
     echo '<div class="phModParticlesButtonBox"><a class="'.$p['button_css'] .' phModParticlesButton" href="'.htmlspecialchars($buttonLink).'" '.$buttonAttr.'>'.$d['items'][0]->button_title.'</a></div>';
     //echo '</div>'; // end phModParticlesDescBox
 }
+
+if (($p['main_list_position'] ?? 'below') !== 'above') {
+    echo $extras->render(['params' => $p, 'part' => 'list']);
+}
+echo $extras->render(['params' => $p, 'part' => 'suffix']);

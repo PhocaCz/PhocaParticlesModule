@@ -159,8 +159,8 @@
 }
 
 .phModParticlesImageContent .phModParticlesItemContent .phModParticlesButtonBox .phModParticlesButton {
-    font-size: 2vw;
-    padding: 0.8vw 1.2vw;
+    font-size: max(1rem, 2vw);
+    padding: max(6px, 0.8vw) max(12px, 1.2vw);
     margin: 0 auto;
     text-decoration: none;
 }
@@ -191,3 +191,13 @@
         padding: 5% 3%;
     }
 }
+
+/* 6.2: reversed layout keeps the text first on small screens */
+@media only screen and (max-width: 768px) {
+    .phModParticlesImageContent .phModParticlesItem.pmpReverse { flex-direction: column-reverse; flex-wrap: nowrap; }
+}
+
+/* 6.2: alignment and small-screen fixes */
+.phModParticlesImageContent .phModParticlesItemContent .phModParticlesButtonBox { justify-content: flex-start; text-align: left; margin: 1em 0 0; }
+.phModParticlesImageContent .phModParticlesItemContent .phModParticlesEyebrow { margin-bottom: 0; }
+.phModParticlesImageContent .phModParticlesItemContent .phModParticlesButtonBox .phModParticlesButton { margin-left: 0; margin-right: 0.5em; }

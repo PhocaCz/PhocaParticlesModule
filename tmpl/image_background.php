@@ -61,10 +61,11 @@ if ($p['main_icon_class'] != '') {
 }
 
 // TITLE Local (item) or GLOBAL (main)
+echo PhocaParticlesHelper::getEyebrow($p);
 if ($p['main_title'] != '') {
-    echo '<div class="phModParticlesTitle" '.$p['style_title'].'>'. $linkObject['starttitle'] . PhocaParticlesHelper::completeValueContent( $titleObject['title'], $p['main_title_animation']) . $linkObject['end'] . '</div>';
+    echo '<div class="phModParticlesTitle" '.$p['style_title'].'>'. $linkObject['starttitle'] . PhocaParticlesHelper::completeValueContent( $titleObject['title'], $p['main_title_animation']) . PhocaParticlesHelper::getTitleAccent($p) . $linkObject['end'] . '</div>';
 } else if (isset($items[0]->item_title) && $items[0]->item_title != '') {
-    echo '<div class="phModParticlesTitle" '.$p['style_title'].'>'. $linkObjectItem['starttitle'] . PhocaParticlesHelper::completeValueContent( $titleObjectItem, $p['item_title_animation']) . $linkObjectItem['end'] . '</div>';
+    echo '<div class="phModParticlesTitle" '.$p['style_title'].'>'. $linkObjectItem['starttitle'] . PhocaParticlesHelper::completeValueContent( $titleObjectItem['title'], $p['item_title_animation']) . $linkObjectItem['end'] . '</div>';
 }
 
 // IMAGE Local (item) or GLOBAL (main)

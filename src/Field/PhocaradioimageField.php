@@ -12,6 +12,11 @@
 namespace Joomla\Module\PhocaParticles\Site\Field;
 
 use Joomla\CMS\Form\Field\ListField;
+use Joomla\CMS\HTML\HTMLHelper;
+use Joomla\CMS\Language\Text;
+use Joomla\Module\PhocaParticles\Site\Helper\PhocaParticlesImport;
+use Joomla\Registry\Registry;
+use Joomla\Module\PhocaParticles\Site\Helper\PhocaParticlesTypesHelper;
 
 
 
@@ -48,6 +53,35 @@ class PhocaradioimageField extends ListField
      */
     protected $layout = 'field.phocaradioimage';
 
+
+    /** "type" is the first field of the form: an import replaces the params here, see PhocaParticlesImport */
+    public function filter($value, $group = null, ?Registry $input = null)
+    {
+        if ($input !== null && $this->form !== null) {
+            $value = PhocaParticlesImport::apply($input, $this->form) ?? $value;
+        }
+
+        return parent::filter($value, $group, $input);
+    }
+
+    /** Stops the save when the import field holds something that cannot be imported */
+    public function validate($value, $group = null, ?Registry $input = null)
+    {
+        $error = $input !== null ? PhocaParticlesImport::check($input) : '';
+
+        return $error !== '' ? new \UnexpectedValueException(Text::_($error)) : parent::validate($value, $group, $input);
+    }
+
+    /** Type names come from PhocaParticlesTypesHelper, not from the XML */
+    protected function getOptions()
+    {
+        $options = array();
+        foreach (PhocaParticlesTypesHelper::getTypes() as $value => $type) {
+            $options[] = HTMLHelper::_('select.option', $value, Text::_($type['label']));
+        }
+
+        return $options;
+    }
 
     protected function getLayoutPaths()
     {

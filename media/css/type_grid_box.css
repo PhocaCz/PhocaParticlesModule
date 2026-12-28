@@ -110,9 +110,9 @@
 }
 
 .phModParticlesGridBoxBox .phModParticlesItemBox .phModParticlesButtonBox .phModParticlesButton {
-    font-size: 2vw;
+    font-size: max(1rem, 2vw);
     border-radius: 3px;
-    padding: 0.8vw 1.2vw;
+    padding: max(6px, 0.8vw) max(12px, 1.2vw);
     margin: 0 auto;
     text-decoration: none;
 }
@@ -164,3 +164,8 @@
     flex-basis: auto;
 }
 
+
+/* 6.2: alignment and small-screen fixes */
+/* a long word must not push the neighbouring box to the next line */
+.phModParticlesGridBoxBox .phModParticlesItemBox { min-width: 0; overflow-wrap: break-word; padding: clamp(0.75em, 1.5vw, 1.5em); }
+.phModParticlesGridBoxBox .phModParticlesItem .phModParticlesItemRow .phModParticlesItemBox { padding: clamp(0.75em, 1.5vw, 1.5em); }

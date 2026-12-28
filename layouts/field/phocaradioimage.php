@@ -82,6 +82,24 @@ $imagePath = JPATH_SITE . '/media/mod_phocaparticles/images';
 $wa = Factory::getDocument()->getWebAssetManager();
 $wa->registerAndUseStyle('mod_phocaparticles.admin', 'media/mod_phocaparticles/css/admin.css', array('version' => 'auto'));
 
+$wa->registerAndUseScript('mod_phocaparticles.adminjs', 'media/mod_phocaparticles/js/admin.js', array('version' => 'auto'), array('defer' => true), array('core'));
+
+$types = \Joomla\Module\PhocaParticles\Site\Helper\PhocaParticlesTypesHelper::getTypes();
+Factory::getDocument()->addScriptOptions('mod_phocaparticles.types', $types);
+foreach (array('SEARCH', 'NOMATCH', 'USES', 'MAIN', 'ITEMS', 'NOITEMS', 'MARK', 'UNUSED', 'FILLED_UNUSED', 'EXAMPLE', 'TOAST_FILLED', 'TOAST_NOTHING', 'CLOSE', 'ACTIVE', 'COLLAPSE', 'EXPAND', 'DUPLICATE', 'ITEM', 'PICK_ICON', 'LAYOUT') as $key) {
+    Text::script('MOD_PHOCAPARTICLES_UI_' . $key);
+}
+
+// Types grouped by category, in the order of the registry
+$order = array_values(array_unique(array_column($types, 'category')));
+$grouped = $options;
+usort($grouped, function ($x, $y) use ($types, $order) {
+    return array_search($types[$x->value]['category'], $order) <=> array_search($types[$y->value]['category'], $order);
+});
+foreach ($grouped as $option) {
+    $option->phcategory = $types[$option->value]['category'];
+}
+
 // Initialize Bootstrap tooltips
 HTMLHelper::_('bootstrap.tooltip', '.ph-info-tooltip', ['html' => true, 'sanitize' => false]);
 
@@ -91,7 +109,12 @@ HTMLHelper::_('bootstrap.tooltip', '.ph-info-tooltip', ['html' => true, 'sanitiz
         <?php echo $label; ?>
     </legend>
     <div class="<?php echo $containerClass; ?> ph-image-label-box">
-        <?php foreach ($options as $i => $option) : ?>
+        <?php $lastCategory = ''; ?>
+        <?php foreach ($grouped as $i => $option) : ?>
+            <?php if (!empty($option->phcategory) && $option->phcategory !== $lastCategory) : ?>
+                <?php $lastCategory = $option->phcategory; ?>
+                <div class="ph-type-category"><?php echo Text::_('MOD_PHOCAPARTICLES_CAT_' . $lastCategory); ?></div>
+            <?php endif; ?>
             <?php echo $blockStart; ?>
                 <?php
                 $disabled = !empty($option->disable) ? 'disabled' : '';
@@ -140,7 +163,7 @@ HTMLHelper::_('bootstrap.tooltip', '.ph-info-tooltip', ['html' => true, 'sanitiz
                 <?php if ($required) : ?>
                     <?php $attributes[] = 'required'; ?>
                 <?php endif; ?>
-                <div class="ph-image-label-box-item<?php echo $selectedClass; ?>">
+                <div class="ph-image-label-box-item<?php echo $selectedClass; ?>" data-search="<?php echo htmlspecialchars(strtolower($option->text . ' ' . str_replace('_', ' ', $option->value) . ' ' . $types[$option->value]['keywords'])); ?>">
                     <?php if ($hasInfo) : ?>
                     <span class="ph-info-tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" title="<?php echo htmlspecialchars($infoText); ?>">ℹ</span>
                     <?php endif; ?>
@@ -150,7 +173,7 @@ HTMLHelper::_('bootstrap.tooltip', '.ph-info-tooltip', ['html' => true, 'sanitiz
                         // Check if image exists
                         $imgSrc = Uri::root() . 'media/mod_phocaparticles/images/' . $ovalue .'.webp';
                         // Add some error handling or fallback if needed? For now just render.
-                        echo '<img src="' . $imgSrc . '" />';
+                        echo '<img src="' . $imgSrc . '" alt="" loading="lazy" />';
                         echo '<br>'.$option->text;
                         ?>
                     </label>

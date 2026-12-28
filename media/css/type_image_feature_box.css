@@ -164,8 +164,8 @@
 }
 
 .phModParticlesItemFeatureBox .phModParticlesButtonBox .phModParticlesButton {
-    font-size: 2vw;
-    padding: 0.8vw 1.2vw;
+    font-size: max(1rem, 2vw);
+    padding: max(6px, 0.8vw) max(12px, 1.2vw);
     margin: 0 auto;
     text-decoration: none;
 }
@@ -179,4 +179,19 @@
 .phModParticlesImageFeatureBox .phModParticlesItemFeatureBox .phModParticlesImage img {
     height: 5em;
     width: auto;
+}
+
+/* 6.2: alignment and small-screen fixes */
+/* one icon column width, so texts start on the same line */
+.phModParticlesImageFeatureBox .phModParticlesItemFeatureBox > .phModParticlesItem { align-self: stretch; justify-content: flex-start; }
+.phModParticlesImageFeatureBox .phModParticlesItemFeatureBox .phModParticlesIconBox { flex: 0 0 6.25em; display: flex; justify-content: center; }
+.phModParticlesImageFeatureBox .phModParticlesItemFeatureBox .phModParticlesIconBox:empty { display: none; }
+.phModParticlesImageFeatureBox .phModParticlesItemFeatureBox .phModParticlesDescBox { flex: 1; min-width: 0; text-align: left; }
+.phModParticlesImageFeatureBox .phModParticlesItemImage:empty { display: none; }
+.phModParticlesImageFeatureBox .phModParticlesItemImage:empty + .phModParticlesItemFeatureBox { flex: 0 1 36em; width: 100%; }
+@media only screen and (max-width: 768px) {
+    .phModParticlesImageFeatureBox > .phModParticlesItem { flex-wrap: wrap; }
+    .phModParticlesImageFeatureBox .phModParticlesItemFeatureBox { padding-left: 0.5em; padding-right: 0.5em; }
+    .phModParticlesImageFeatureBox .phModParticlesItemFeatureBox .phModParticlesIconBox { flex-basis: 4em; }
+    .phModParticlesImageFeatureBox .phModParticlesItemFeatureBox .phModParticlesIcon { font-size: 3em; }
 }

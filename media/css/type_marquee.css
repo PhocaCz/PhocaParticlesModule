@@ -83,3 +83,6 @@
   width: auto;
   height: 60px;
 }
+
+/* 6.2: alignment and small-screen fixes */
+.phModParticlesMarqueeItem { gap: 0.6em; }

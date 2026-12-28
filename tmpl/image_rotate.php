@@ -28,8 +28,9 @@ if ($p['main_top_code'] != '') {
     echo $p['main_top_code'];
 }
 
+echo PhocaParticlesHelper::getEyebrow($p);
 if ($p['main_title'] != '') {
-    echo '<div class="phModParticlesItemTitle phModParticlesItemTitleTop">' . PhocaParticlesHelper::completeValueContent($p['main_title'], $p['main_title_animation']) . '</div>';
+    echo '<div class="phModParticlesItemTitle phModParticlesItemTitleTop">' . PhocaParticlesHelper::completeValueContent($p['main_title'], $p['main_title_animation']) . PhocaParticlesHelper::getTitleAccent($p) . '</div>';
 }
 
 if ($p['main_description'] != '') {

@@ -3,6 +3,49 @@
 	<changelog>
 		<element>mod_phocaparticles</element>
 		<type>module</type>
+		<version>6.2.0</version>
+		<fix>
+			<item><![CDATA[Attributes of the secondary button were never used.]]></item>
+			<item><![CDATA[Image Background printed "Array" instead of an item title.]]></item>
+			<item><![CDATA[Image and Content did not show an item description without a title.]]></item>
+			<item><![CDATA[Grid Box printed the top code twice and two closing `div` tags too many.]]></item>
+			<item><![CDATA[Steps: title and description stuck together on phones.]]></item>
+		</fix>
+		<addition>
+			<item><![CDATA[Added new parameter: Main Eyebrow]]></item>
+			<item><![CDATA[Added new parameter: Main Title Accent]]></item>
+			<item><![CDATA[Added new parameter: Main List]]></item>
+			<item><![CDATA[Added new parameter: Main List Position]]></item>
+			<item><![CDATA[Added new parameter: Main Suffix]]></item>
+			<item><![CDATA[Added new parameter: Allow JavaScript (only Super Users can turn it on.)]]></item>
+			<item><![CDATA[Added new parameter: Space Around Prefix and Suffix]]></item>
+			<item><![CDATA[Added Feature Row: stacked layout]]></item>
+			<item><![CDATA[Administration: Type gallery grouped by purpose, with search and a clear mark of the active type.]]></item>
+			<item><![CDATA[Administration: Panel "This type uses" with chips that open the tab and highlight the field; notes on fields a type does not use.]]></item>
+			<item><![CDATA[Administration: Picture buttons for column layouts.]]></item>
+			<item><![CDATA[Administration: Items: collapse all, expand all, duplicate, row titles.]]></item>
+			<item><![CDATA[Administration: Icon picker]]></item>
+			<item><![CDATA[Administration: Example data for all 28 types, with demo images, in English and about Phoca Particles. Only empty fields are filled.]]></item>
+			<item><![CDATA[Administration: Toast messages.]]></item>
+			<item><![CDATA[Administration: Export/Import tab: saved parameters as JSON with Download and Copy. Import on Save with validation and cleaning (only Super Users can import.).]]></item>
+			<item><![CDATA[Administration: Pictures in the headings of the Design tab.]]></item>
+		</addition>
+		<change>
+			<item><![CDATA[Administration: Tabs: Main, Items, Animation, Phoca Cart, Design (Main / Items / Both), Advanced, Export / Import.]]></item>
+			<item><![CDATA[Administration: Labels of non-repeating fields start with "Main"]]></item>
+			<item><![CDATA[Image and Content: reversed layout shows the text first on phones; buttons are aligned with the text.]]></item>
+			<item><![CDATA[Image Background: buttons are centered.]]></item>
+			<item><![CDATA[Feature box types: one icon column, stacked layout on phones, full width without an image.]]></item>
+			<item><![CDATA[Grid Box shows all items (before: only five).]]></item>
+			<item><![CDATA[Buttons have a minimum text size on small screens.]]></item>
+			<item><![CDATA[Image Row shows two images per row on phones, Feature Row wraps.]]></item>
+			<item><![CDATA[Accordion headers work with the keyboard.]]></item>
+			<item><![CDATA[Counter animation erased values without digits (for example ∞).]]></item>
+		</change>
+	</changelog>
+	<changelog>
+		<element>mod_phocaparticles</element>
+		<type>module</type>
 		<version>6.1.7</version>
 		<change>
 			<item><![CDATA[Added secondary button parameter]]></item>

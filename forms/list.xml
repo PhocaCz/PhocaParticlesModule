@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+	<fieldset>
+		<field name="list_icon_class" type="text" default="" label="MOD_PHOCAPARTICLES_FIELD_LIST_ICON_LABEL" description="MOD_PHOCAPARTICLES_FIELD_LIST_ICON_DESC"/>
+		<field name="list_title" type="text" default="" filter="string" label="MOD_PHOCAPARTICLES_FIELD_LIST_TITLE_LABEL"/>
+		<field name="list_text" type="text" default="" filter="string" label="MOD_PHOCAPARTICLES_FIELD_LIST_TEXT_LABEL"/>
+	</fieldset>
+</form>

@@ -100,3 +100,12 @@
     width: auto;
     fill: var(--pp-steps-marker-color);
 }
+
+/* 6.2: title and description stacked next to the marker on small screens */
+@media only screen and (max-width: 768px) {
+    .phModParticlesStepsItem { display: grid; grid-template-columns: auto 1fr; align-content: start; }
+    .phModParticlesStepsItem > .phModParticlesStepsMarker { grid-column: 1; grid-row: 1 / span 2; }
+    .phModParticlesStepsItem > .phModParticlesTitle,
+    .phModParticlesStepsItem > .phModParticlesDesc,
+    .phModParticlesStepsItem > .phModParticlesContent { grid-column: 2; }
+}

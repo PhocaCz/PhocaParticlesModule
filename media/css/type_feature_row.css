@@ -52,3 +52,11 @@
 .phModParticlesFeatureRow .phModParticlesDescBox {
     text-align: left;
 }
+
+/* 6.2: icon or number above the text */
+.phRowStacked .phModParticlesFeatureRow .phModParticlesItem { flex-direction: column; justify-content: flex-start; }
+.phRowStacked .phModParticlesFeatureRow .phModParticlesDesc { text-align: center; margin-top: 0.25em; }
+
+/* 6.2: alignment and small-screen fixes */
+.phModParticlesFeatureRow .phModParticlesItem { flex: 1 1 auto; min-width: min(15em, 100%); }
+.phModParticlesFeatureRow .phModParticlesTitle { overflow-wrap: normal; word-break: normal; }

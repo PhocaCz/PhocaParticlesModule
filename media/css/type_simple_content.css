@@ -44,7 +44,7 @@
 }
 .phModParticlesSimpleContent .phModParticlesItem .phModParticlesButtonBox a.phModParticlesButton,
 .phModParticlesSimpleContent .phModParticlesItem .phModParticlesButtonBox a.phModParticlesButton:hover {
-    font-size: 2vw;
+    font-size: max(1rem, 2vw);
     font-size: clamp(1.2rem, 2vw, 3rem);
     padding: 1vw 3vw;
     margin: 0 auto;

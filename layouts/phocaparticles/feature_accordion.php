@@ -45,7 +45,7 @@ if (!empty($d['items'])) {
         echo '<div class="phModParticlesAccordionItem">';
 
         echo $titlePrefixOutside;
-        echo '<div class="phModParticlesAccordionHeader" ' . $p['style_title'] . '>';
+        echo '<div class="phModParticlesAccordionHeader" role="button" tabindex="0" aria-expanded="false" ' . $p['style_title'] . '>';
         if ($titleObject['title'] != '') {
             echo $titlePrefix . PhocaParticlesHelper::completeValueContent($titleObject['title'], $p['item_title_animation']) . $titleSuffix . $svgArrow ;
         }

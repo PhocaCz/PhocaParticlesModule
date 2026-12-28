@@ -18,14 +18,10 @@ echo '<div class="'.$class .'" id="'. $id .'">';
 
 echo ($p['description_top'] != '') ? '<div class="phModParticlesDescTop">'.HTMLHelper::_('content.prepare', $p['description_top']).'</div>' : '';
 echo $p['main_top_code'] ?? '';
-echo ($p['main_title'] != '') ? '<div class="phModParticlesItemTitle phModParticlesItemTitleTop">' . PhocaParticlesHelper::completeValueContent($p['main_title'], $p['main_title_animation']) . '</div>' : '';
+echo PhocaParticlesHelper::getEyebrow($p);
+echo ($p['main_title'] != '') ? '<div class="phModParticlesItemTitle phModParticlesItemTitleTop">' . PhocaParticlesHelper::completeValueContent($p['main_title'], $p['main_title_animation']) . PhocaParticlesHelper::getTitleAccent($p) . '</div>' : '';
 echo ($p['main_description'] != '') ? '<div class="phModParticlesItemDesc phModParticlesItemDescTop">' . PhocaParticlesHelper::completeValueContent($p['main_description'], $p['main_description_animation']) . '</div>' : '';
 
-if ($p['main_top_code'] != '') {
-    echo $p['main_top_code'];
-}
-
-echo '<div class="phModParticlesGridBoxBox '.$p['grid_box_type'].'">';
 
 
 $p['box_width_class'] = ' pmpw50';//' pmpw'.$p['image_row_box_size'];
@@ -110,6 +106,20 @@ if (!empty($items)) {
 	}
 }
 
+// One block holds 5 boxes; further items repeat the same pattern in a new block
+$chunksO = array_chunk(array_values($itemO), 5);
+$chunksP = [];
+foreach (array_keys($itemO) as $n => $key) {
+    $chunksP[intdiv($n, 5)][$n % 5] = $itemP[$key] ?? [];
+}
+if (empty($chunksO)) {
+    $chunksO = [[]];
+}
+
+foreach ($chunksO as $c => $itemO) {
+$itemP = $chunksP[$c] ?? [];
+
+echo '<div class="phModParticlesGridBoxBox '.$p['grid_box_type'].'">';
 $style = $itemP[0]['style'] ?? '';
 $itemClass = $itemP[0]['class'] ?? '';
 echo '<div class="phModParticlesItem'.$p['box_width_class'].$p['box_flex_class'].'">';
@@ -193,31 +203,10 @@ if (!empty($itemO[1])) {
     echo '</div>'; // End phModParticlesItem
 }
 
-/*
-echo '<div class="phModParticlesIconBox"></div>';
-echo '<div class="phModParticlesDescBox">';
-// BUTTON Local (item) or GLOBAL (main)
-if ($p['main_button_title']  != '') {
-    $buttonLink = '';
-    if ($p['main_button_link']  != '') {
-        $buttonLink = $p['main_button_link'] ;
-    }
-
-    $buttonAttr = '';
-    if ($p['main_button_attributes'] != '') {
-        $buttonAttr = $p['main_button_attributes'];
-    }
-
-    echo '<div class="phModParticlesButtonBox"><a class="'.$p['button_css'] .' phModParticlesButton" href="'.$buttonLink.'" '.$buttonAttr.'>'.$p['main_button_title'].'</a></div>';
-}
-echo '</div>'; // end phModParticlesDescBox
-*/
-
 echo '</div>'; //  end phModParticlesGridBox
 
-echo '</div>'; //  end phModParticlesItem
 
-echo '</div>'; // end phModParticlesImageFeatureBox
+}
 
 if ($p['main_bottom_code'] != '') {
     echo $p['main_bottom_code'];

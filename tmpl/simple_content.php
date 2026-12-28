@@ -59,8 +59,9 @@ if ($p['main_icon_class'] != '') {
 
 // TITLE Local (item) or GLOBAL (main)
 
+echo PhocaParticlesHelper::getEyebrow($p);
 if ($titleObject['title'] != '') {
-    echo '<div class="phModParticlesTitle" '.$p['style_title'].'>'. $linkObject['starttitle'] .PhocaParticlesHelper::completeValueContent($titleObject['title'], $p['main_title_animation']). $linkObject['end'] . '</div>';
+    echo '<div class="phModParticlesTitle" '.$p['style_title'].'>'. $linkObject['starttitle'] .PhocaParticlesHelper::completeValueContent($titleObject['title'], $p['main_title_animation']) . PhocaParticlesHelper::getTitleAccent($p). $linkObject['end'] . '</div>';
 } else if (isset($items[0]->item_title) && $items[0]->item_title != '') {
 
     $titlePrefix    = (($items[0]->item_title_prefix ?? '') !== '') ? '<span class="phModParticlesTitlePrefix">' . htmlspecialchars($items[0]->item_title_prefix) . '</span>' : '';

@@ -57,15 +57,16 @@ echo $layoutMI->render($dI);
 echo '<div class="phModParticlesItemContent'.$p['box_size_cc'].'">';
 
 
+echo PhocaParticlesHelper::getEyebrow($p);
 if ($p['main_title'] != '') {
-    echo '<div class="phModParticlesItemTitle">'.PhocaParticlesHelper::completeValueContent($p['main_title'], $p['main_title_animation']).'</div>';
+    echo '<div class="phModParticlesItemTitle">'.PhocaParticlesHelper::completeValueContent($p['main_title'], $p['main_title_animation']) . PhocaParticlesHelper::getTitleAccent($p).'</div>';
 } else if (isset($items[0]->item_title) && $items[0]->item_title != '') {
     echo '<div class="phModParticlesItemTitle">'.PhocaParticlesHelper::completeValueContent($items[0]->item_title, $p['item_title_animation']).'</div>';
 }
 
 if ($p['main_description'] != '') {
     echo '<div class="phModParticlesItemDesc">'.PhocaParticlesHelper::completeValueContent($p['main_description'], $p['main_description_animation']).'</div>';
-} else if (isset($items[0]->item_title) && $items[0]->item_title != '') {
+} else if (isset($items[0]->item_description) && $items[0]->item_description != '') {
     echo '<div class="phModParticlesItemDesc">'.PhocaParticlesHelper::completeValueContent($items[0]->item_description, $p['item_description_animation']).'</div>';
 }
 

@@ -27,6 +27,11 @@ class PhocaParticlesHelper
     public static function completeValueContent($value, $animationValue) {
 
         $outputValue = '';
+        // Counter animation on a value without any digit would output an empty string
+        if ($animationValue === 'phAnimCounterNumber' && !preg_match('/[0-9]/', (string)$value)) {
+            return $value;
+        }
+
         if ($animationValue != '') {
 
             switch($animationValue){
@@ -41,7 +46,7 @@ class PhocaParticlesHelper
                 break;
 
                 case 'phAnimScrambleWord':
-                    $outputValue = '<div class="'.htmlspecialchars($animationValue).'" data-ph-animation="phAnimScrambleWord" data-word="'.strip_tags($value, '<br>').'">'.strip_tags($value, '<br>').'</div>';
+                    $outputValue = '<div class="'.htmlspecialchars($animationValue).'" data-ph-animation="phAnimScrambleWord" data-word="'.htmlspecialchars(strip_tags($value), ENT_QUOTES, 'UTF-8', false).'">'.strip_tags($value, '<br>').'</div>';
                 break;
 
 
@@ -57,6 +62,16 @@ class PhocaParticlesHelper
         }
 
         return $outputValue;
+    }
+
+    public static function getEyebrow($params) {
+        $v = trim((string)($params['main_eyebrow'] ?? ''));
+        return $v === '' ? '' : '<div class="phModParticlesEyebrow">' . htmlspecialchars($v) . '</div>';
+    }
+
+    public static function getTitleAccent($params) {
+        $v = trim((string)($params['main_title_accent'] ?? ''));
+        return $v === '' ? '' : ' <span class="phModParticlesTitleAccent">' . htmlspecialchars($v) . '</span>';
     }
 
     public static function completeValueAttribute($animationValue) {

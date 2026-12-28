@@ -478,7 +478,7 @@
             });
         });
 
-        // 2. Activate CSS-based repeatable effects (Nově přidaná logika)
+        // 2. Activate CSS-based repeatable effects (newly added logic)
         cssRepeatableEffects.forEach(fxName => {
             document.querySelectorAll(`[data-ph-animation='${fxName}']`).forEach(el => {
                 phRun(fxName, el); // This now calls phSetupCssRepeatable

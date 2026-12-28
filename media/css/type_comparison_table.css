@@ -75,8 +75,8 @@
 }
 
 .phModParticlesComparisonTable .phModParticlesItem .phModParticlesButtonBox .phModParticlesButton {
-    font-size: 2vw;
-    padding: 0.8vw 1.2vw;
+    font-size: max(1rem, 2vw);
+    padding: max(6px, 0.8vw) max(12px, 1.2vw);
     margin: 0 auto;
     text-decoration: none;
 }

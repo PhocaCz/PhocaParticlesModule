@@ -7,20 +7,14 @@
  * @license http://www.gnu.org/copyleft/gpl.html GNU/GPL
  */
 
-defined('_JEXEC') or die;
+namespace Joomla\Module\PhocaParticles\Site\Field;
 
-use Joomla\CMS\Form\Field\TextField;
-use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Factory;
-use Joomla\CMS\Form\FormField;
-use Joomla\CMS\Language\Text;
+use Joomla\CMS\Form\Field\TextField;
 
-jimport('joomla.html.html');
-jimport('joomla.form.formfield');
+\defined('_JEXEC') or die;
 
-
-
-class JFormFieldPhocaCombobox extends TextField
+class PhocacomboboxField extends TextField
 {
     protected $type = 'PhocaCombobox';
     protected $layout = 'joomla.form.field.text';

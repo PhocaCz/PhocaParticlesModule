@@ -57,3 +57,9 @@
 .phModParticlesImageBackground .phModParticlesImage img {
     max-width: 100%;
 }
+
+/* 6.2: alignment and small-screen fixes */
+.phModParticlesImageBackground .phModParticlesEyebrow { width: 100%; margin-top: 5vw; margin-bottom: -7vw; color: var(--pp-image-background-title-color); opacity: 0.9; }
+.phModParticlesImageBackground .phModParticlesDesc { font-size: max(1rem, 2vw); }
+.phModParticlesImageBackground .phModParticlesButtonBox { width: 100%; justify-content: center; }
+@media only screen and (max-width: 768px) { .phModParticlesImageBackground .phModParticlesTitle { font-size: max(1.75rem, 6vw); } }

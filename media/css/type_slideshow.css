@@ -114,11 +114,11 @@
     margin: 1em;
 }
 .phModParticlesSlideshowContainer .phModParticlesButtonBox .phModParticlesButton {
-    font-size: 1.6vw;
+    font-size: max(1rem, 1.6vw);
     /*color: #fff;
     background: #000;
     border-radius: 3px;*/
-    padding: 0.8vw 1.2vw;
+    padding: max(6px, 0.8vw) max(12px, 1.2vw);
     margin: 0 auto;
     text-decoration: none;
 }

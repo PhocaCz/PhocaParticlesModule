@@ -36,7 +36,8 @@ echo '<div class="phModParticlesItem'.$p['box_width_class'].$p['box_flex_class']
 echo '<div class="phModParticlesItemContent'.$p['box_size_ic'].'">';
 
 // Title
-echo ($p['main_title'] != '') ? '<div class="phModParticlesItemTitle">' . PhocaParticlesHelper::completeValueContent($p['main_title'], $p['main_title_animation']) . '</div>' : '';
+echo PhocaParticlesHelper::getEyebrow($p);
+echo ($p['main_title'] != '') ? '<div class="phModParticlesItemTitle">' . PhocaParticlesHelper::completeValueContent($p['main_title'], $p['main_title_animation']) . PhocaParticlesHelper::getTitleAccent($p) . '</div>' : '';
 
 // Main Descripton
 echo ($p['main_description'] != '') ? '<div class="phModParticlesItemDesc">' . PhocaParticlesHelper::completeValueContent($p['main_description'], $p['main_description_animation']) . '</div>' : '';

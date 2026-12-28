@@ -26,7 +26,8 @@ echo $p['main_top_code'] ?? '';
 echo '<div class="phModParticlesPriceListContainer">';
 
 // Main Title
-echo ($p['main_title'] != '') ? '<div class="phModParticlesItemTitle">' . PhocaParticlesHelper::completeValueContent($p['main_title'], $p['main_title_animation']) . '</div>' : '';
+echo PhocaParticlesHelper::getEyebrow($p);
+echo ($p['main_title'] != '') ? '<div class="phModParticlesItemTitle">' . PhocaParticlesHelper::completeValueContent($p['main_title'], $p['main_title_animation']) . PhocaParticlesHelper::getTitleAccent($p) . '</div>' : '';
 
 // Main Description
 echo ($p['main_description'] != '') ? '<div class="phModParticlesItemDesc">' . PhocaParticlesHelper::completeValueContent($p['main_description'], $p['main_description_animation']) . '</div>' : '';

@@ -1,54 +1,83 @@
-label {
+:root {
+	--ph-header-offset: -240px;
+	--ph-radius: 5px;
+	--ph-hr: #E2E8F0;
 
+	--ph-head-bg: #285185;
+	--ph-head-color: #fff;
+
+	--ph-expert-bg: #852828;
+	--ph-expert-color: #fff;
+}
+
+[data-bs-theme="dark"] {
+	--ph-hr: #475569;
+}
+
+label {
+	font-weight: 500;
 }
 
 hr {
-	border: 1px solid #cce6ff;
+	border: 0;
+	border-top: 1px solid var(--ph-hr);
+	margin: 1.5rem 0;
+}
+
+.ph-options-head,
+.ph-options-head-expert {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	margin: 1.25rem 0 0.75rem var(--ph-header-offset);
+	padding: 1.15rem 1.5rem;
+	border: 0;
+	border-radius: var(--ph-radius);
+	font-size: 1.15rem;
+	font-weight: 700;
+	letter-spacing: 0.01em;
+	text-transform: none;
+	line-height: 1.3;
+	overflow: hidden;
+	isolation: isolate;
+}
+
+.ph-options-head::before,
+.ph-options-head-expert::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
 }
 
 .ph-options-head {
-	background: #E5F3FF;
-	color: #0079e0;
-	border: 1px solid #add9ff;
-	padding:15px 20px;
-	margin:5px 0;
-	display:block;
-	text-shadow: 0 1px 0 #ffffff;
-	margin-left: -240px;
-	font-size: 110%;
+	background: var(--ph-head-bg);
+	color: var(--ph-head-color);
+}
+
+.ph-options-head::before {
+	background: var(--ph-head-overlay);
 }
 
 .ph-options-head-expert {
-	background: #F2dede;
-	color: #b74848;
-	border: 1px solid #e2b6b6;
-	padding:15px 10px;
-	margin:5px 0;
-	display:block;
-	text-shadow: 0 1px 0 #ffffff;
-	/*margin-left: -180px;*/
-	font-size: 110%;
+	background: var(--ph-expert-bg);
+	color: var(--ph-expert-color);
 }
 
-
-.ph-options-head {
-	background-image: linear-gradient(-90deg, #129ED9,#0a5c80);
-	color: #fff;
-	text-shadow: none;
-	border: 0;
-	font-size: 120%;
-	border-radius: 3px;
-}
-.ph-options-head-expert {
-	background-image: linear-gradient(-90deg, #b74848,#b74848);
-	color: #fff;
-	text-shadow: none;
-	border: 0;
-	font-size: 120%;
-	border-radius: 3px;
+.ph-options-head-expert::before {
+	background: var(--ph-expert-overlay);
 }
 
+@media (max-width: 768px) {
+	:root {
+		--ph-header-offset: 0px;
+	}
 
-.form-horizontal .controls {
-    /*margin-left: 300px !important;*/
+	.ph-options-head,
+	.ph-options-head-expert {
+		padding: 0.95rem 1.15rem;
+		font-size: 1rem;
+	}
 }

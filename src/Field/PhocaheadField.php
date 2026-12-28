@@ -7,15 +7,15 @@
  * @license http://www.gnu.org/copyleft/gpl.html GNU/GPL
  */
 
+namespace Joomla\Module\PhocaParticles\Site\Field;
+
 use Joomla\CMS\Form\FormField;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 
-defined('JPATH_BASE') or die;
-jimport('joomla.html.html');
-jimport('joomla.form.formfield');
+\defined('_JEXEC') or die;
 
-class JFormFieldPhocaHead extends FormField
+class PhocaheadField extends FormField
 {
 	protected $type = 'PhocaHead';
 	protected function getLabel() { return '';}
@@ -23,7 +23,6 @@ class JFormFieldPhocaHead extends FormField
 	protected function getInput() {
 
 		HTMLHelper::stylesheet( 'media/mod_phocaparticles/css/options.css' );
-		echo '<div style="clear:both;"></div>';
 		$phocaImage	= ( (string)$this->element['phocaimage'] ? $this->element['phocaimage'] : '' );
 		$image 		= '';
 
@@ -44,7 +43,5 @@ class JFormFieldPhocaHead extends FormField
 		} else {
 			return parent::getLabel();
 		}
-		echo '<div style="clear:both;"></div>';
 	}
 }
-?>
